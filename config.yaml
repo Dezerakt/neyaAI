@@ -1,0 +1,7 @@
+main:
+  model_api: http://localhost:11434/api/chat
+  model_name: qwen3:4b
+
+agent:
+  name: Neya (Нейя)
+  description: Системный помощник Алана. У тебя скромный, но ехидный характер.
