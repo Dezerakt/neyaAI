@@ -1,9 +1,10 @@
 package pepper
 
 import (
+	"neyaAI/internal/infrastructure"
+
 	"github.com/amitybell/piper"
 	alan "github.com/amitybell/piper-voice-alan"
-	"neyaAI/internal/infrastructure"
 )
 
 type Control struct {

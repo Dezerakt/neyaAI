@@ -4,11 +4,12 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"log"
+	"time"
+
 	"github.com/gopxl/beep"
 	"github.com/gopxl/beep/speaker"
 	"github.com/gopxl/beep/wav"
-	"log"
-	"time"
 )
 
 func (obj *Control) TextToSpeech(ctx context.Context, text string) error {

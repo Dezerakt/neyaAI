@@ -1,4 +1,4 @@
-package ollama
+package usecase
 
 import (
 	"bytes"
@@ -7,31 +7,30 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"neyaAI/config"
-	"neyaAI/internal/entity/request"
-	"neyaAI/internal/entity/response"
+	"neyaAI/internal/controller/chat/request"
+	"neyaAI/internal/controller/chat/response"
 	"neyaAI/internal/infrastructure"
 	"neyaAI/vo"
 )
 
-type Control struct {
-	cfg *config.Config
+type messageUsecase struct {
+	baseModel infrastructure.BaseModel
 }
 
-func NewOllama(cfg *config.Config) infrastructure.BaseModel {
-	return &Control{
-		cfg: cfg,
+func NewMessageUsecase(baseModel infrastructure.BaseModel) *messageUsecase {
+	return &messageUsecase{
+		baseModel: baseModel,
 	}
 }
 
-func (obj *Control) Message(ctx context.Context, message string) (string, error) {
+func (obj *messageUsecase) Message(ctx context.Context, message string) (string, error) {
 	chatRequest := request.Chat{
-		Model:  obj.cfg.ModelName,
+		Model:  obj.baseModel.GetModelName(),
 		Stream: false,
 		Messages: []request.ChatMessage{
 			{
 				Role:    vo.MessageRole_System,
-				Content: fmt.Sprintf("Твое имя - %s. %s", obj.cfg.Agent.Name, obj.cfg.Agent.Description),
+				Content: obj.baseModel.GetDescription(),
 			},
 			{
 				Role:    vo.MessageRole_User,
@@ -48,7 +47,7 @@ func (obj *Control) Message(ctx context.Context, message string) (string, error)
 
 	requestBuffer := bytes.NewBuffer(requestMarshalled)
 
-	apiResponse, err := http.Post(obj.cfg.ModelAPI, "application/json", requestBuffer)
+	apiResponse, err := http.Post(obj.baseModel.GetModelAPI(), "application/json", requestBuffer)
 	if err != nil {
 		return "", err
 	}

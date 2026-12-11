@@ -1,7 +1,8 @@
 package config
 
 import (
-	"fmt"
+	"log"
+
 	"github.com/spf13/viper"
 )
 
@@ -34,14 +35,13 @@ func NewConfig() *Config {
 
 	err := viper.ReadInConfig()
 	if err != nil {
-		panic(fmt.Errorf("fatal error config file: %w", err))
+		log.Fatal(err)
 	}
 
 	cfg := Config{}
 	if err = viper.Unmarshal(&cfg); err != nil {
-		panic(err)
+		log.Fatalf("unable to decode into config struct, %v", err)
 	}
 
-	fmt.Println(cfg)
 	return &cfg
 }
